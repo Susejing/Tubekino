@@ -1,65 +1,209 @@
 {
   "id": "tubekino",
   "name": "TubeKino — YouTube",
-  "version": "0.3.23",
+  "version": "0.3.24",
   "apiVersion": 11,
   "entry": "plugin.js",
   "description": "Busca y reproduce videos, listas y canales de YouTube con triple estrategia: extracción directa, respaldo en servidores de la comunidad (instancias de Invidious) para la calidad alta, y el navegador oculto que ejecuta la página real. Acepta enlaces pegados en el buscador.",
-  "hosts": ["youtube.com", "*.youtube.com", "youtu.be", "*.ytimg.com", "googlevideo.com", "*.googlevideo.com", "inv.nadeko.net", "invidious.nerdvpn.de", "yt.chocolatemoo53.com", "invidious.tiekoetter.com", "invidious.f5.si", "pipedapi.kavin.rocks", "pipedapi-libre.kavin.rocks", "pipedapi.leptons.xyz", "pipedapi.nosebs.ru", "piped-api.privacy.com.de", "pipedapi.adminforge.de", "api.piped.yt", "pipedapi.drgns.space", "pipedapi.owo.si", "pipedapi.ducks.party", "piped-api.codespace.cz", "pipedapi.reallyaweso.me", "api.piped.private.coffee", "pipedapi.darkness.services", "pipedapi.orangenet.cc"],
-  "capabilities": ["search", "home", "browse", "episodes", "resolve", "scopedSearch", "externalResolve"],
-  "externalResolver": { "package": "com.susejing.tubekino" },
+  "hosts": [
+    "youtube.com",
+    "*.youtube.com",
+    "youtu.be",
+    "*.ytimg.com",
+    "googlevideo.com",
+    "*.googlevideo.com",
+    "inv.nadeko.net",
+    "invidious.nerdvpn.de",
+    "yt.chocolatemoo53.com",
+    "invidious.tiekoetter.com",
+    "invidious.f5.si",
+    "pipedapi.kavin.rocks",
+    "pipedapi-libre.kavin.rocks",
+    "pipedapi.leptons.xyz",
+    "pipedapi.nosebs.ru",
+    "piped-api.privacy.com.de",
+    "pipedapi.adminforge.de",
+    "api.piped.yt",
+    "pipedapi.drgns.space",
+    "pipedapi.owo.si",
+    "pipedapi.ducks.party",
+    "piped-api.codespace.cz",
+    "pipedapi.reallyaweso.me",
+    "api.piped.private.coffee",
+    "pipedapi.darkness.services",
+    "pipedapi.orangenet.cc"
+  ],
+  "capabilities": [
+    "search",
+    "home",
+    "browse",
+    "episodes",
+    "resolve",
+    "scopedSearch",
+    "externalResolve"
+  ],
+  "externalResolver": {
+    "package": "com.susejing.tubekino"
+  },
   "browser": true,
   "debug": true,
   "settings": [
-    { "key": "ajustes", "label": "Reproducción", "type": "section", "hint": "Si un video falla, inténtalo otra vez: el plugin cambia de método solo." },
-    { "key": "metodo", "label": "Método de reproducción", "type": "select", "default": "auto",
+    {
+      "key": "ajustes",
+      "label": "Reproducción",
+      "type": "section",
+      "hint": "Si un video falla, inténtalo otra vez: el plugin cambia de método solo."
+    },
+    {
+      "key": "metodo",
+      "label": "Método de reproducción",
+      "type": "select",
+      "default": "auto",
       "options": [
-        { "value": "auto", "label": "Automático (recomendado)" },
-        { "value": "navegador", "label": "Solo navegador oculto" },
-        { "value": "directo", "label": "Solo extracción directa" }
+        {
+          "value": "auto",
+          "label": "Automático (recomendado)"
+        },
+        {
+          "value": "navegador",
+          "label": "Solo navegador oculto"
+        },
+        {
+          "value": "directo",
+          "label": "Solo extracción directa"
+        }
       ],
-      "hint": "Directo es rápido; el navegador oculto abre la página real de YouTube." },
-    { "key": "calidad", "label": "Calidad máxima", "type": "select", "default": "mejor",
+      "hint": "Directo es rápido; el navegador oculto abre la página real de YouTube."
+    },
+    {
+      "key": "calidad",
+      "label": "Calidad máxima",
+      "type": "select",
+      "default": "mejor",
       "options": [
-        { "value": "mejor", "label": "La mejor disponible" },
-        { "value": "1080", "label": "Hasta 1080p" },
-        { "value": "720", "label": "Hasta 720p (más ligero)" }
+        {
+          "value": "mejor",
+          "label": "La mejor disponible"
+        },
+        {
+          "value": "1080",
+          "label": "Hasta 1080p"
+        },
+        {
+          "value": "720",
+          "label": "Hasta 720p (más ligero)"
+        }
       ],
-      "hint": "Si un video se traba mucho, baja este tope." },
-    { "key": "pais", "label": "País de resultados", "type": "select", "default": "CO",
+      "hint": "Si un video se traba mucho, baja este tope."
+    },
+    {
+      "key": "pais",
+      "label": "País de resultados",
+      "type": "select",
+      "default": "CO",
       "options": [
-        { "value": "CO", "label": "Colombia" },
-        { "value": "MX", "label": "México" },
-        { "value": "US", "label": "Estados Unidos" },
-        { "value": "ES", "label": "España" },
-        { "value": "AR", "label": "Argentina" },
-        { "value": "CL", "label": "Chile" },
-        { "value": "PE", "label": "Perú" }
+        {
+          "value": "CO",
+          "label": "Colombia"
+        },
+        {
+          "value": "MX",
+          "label": "México"
+        },
+        {
+          "value": "US",
+          "label": "Estados Unidos"
+        },
+        {
+          "value": "ES",
+          "label": "España"
+        },
+        {
+          "value": "AR",
+          "label": "Argentina"
+        },
+        {
+          "value": "CL",
+          "label": "Chile"
+        },
+        {
+          "value": "PE",
+          "label": "Perú"
+        }
       ],
-      "hint": "De qué país salen los resultados de búsqueda y la portada." },
-    { "key": "respaldo", "label": "Respaldo: forks de YouTube", "type": "select", "default": "si",
+      "hint": "De qué país salen los resultados de búsqueda y la portada."
+    },
+    {
+      "key": "respaldo",
+      "label": "Respaldo: forks de YouTube",
+      "type": "select",
+      "default": "si",
       "options": [
-        { "value": "si", "label": "Sí: usarlos si YouTube solo da 360p" },
-        { "value": "no", "label": "No: solo YouTube directo" }
+        {
+          "value": "si",
+          "label": "Sí: usarlos si YouTube solo da 360p"
+        },
+        {
+          "value": "no",
+          "label": "No: solo YouTube directo"
+        }
       ],
-      "hint": "Instancias públicas de Invidious y Piped que consiguen la calidad alta." },
-    { "key": "busqliviana", "label": "Búsqueda liviana", "type": "select", "default": "auto",
+      "hint": "Instancias públicas de Invidious y Piped que consiguen la calidad alta."
+    },
+    {
+      "key": "busqliviana",
+      "label": "Búsqueda liviana",
+      "type": "select",
+      "default": "auto",
       "options": [
-        { "value": "auto", "label": "Automática: YouTube y luego respaldos" },
-        { "value": "si", "label": "Sí: siempre en respaldos (poca memoria)" },
-        { "value": "no", "label": "No: solo YouTube" }
+        {
+          "value": "auto",
+          "label": "Automática: YouTube y luego respaldos"
+        },
+        {
+          "value": "si",
+          "label": "Sí: siempre en respaldos (poca memoria)"
+        },
+        {
+          "value": "no",
+          "label": "No: solo YouTube"
+        }
       ],
-      "hint": "En aparatos con poca RAM, 'Sí' evita los 'out of memory'." },
-    { "key": "relacionados", "label": "Videos relacionados", "type": "select", "default": "si",
+      "hint": "En aparatos con poca RAM, 'Sí' evita los 'out of memory'."
+    },
+    {
+      "key": "relacionados",
+      "label": "Videos relacionados",
+      "type": "select",
+      "default": "si",
       "options": [
-        { "value": "si", "label": "Sí: parecidos en el panel al reproducir" },
-        { "value": "no", "label": "No: el panel queda vacío" }
+        {
+          "value": "si",
+          "label": "Sí: parecidos en el panel al reproducir"
+        },
+        {
+          "value": "no",
+          "label": "No: el panel queda vacío"
+        }
       ],
-      "hint": "Los videos parecidos, como la barra lateral de YouTube." },
-    { "key": "servidor", "label": "Servidor propio (opcional)", "type": "url",
-      "hint": "URL de tu Invidious, ej: http://192.168.1.50:3000. Se usa primero." },
-    { "key": "estado", "label": "Estado", "type": "status" }
+      "hint": "Los videos parecidos, como la barra lateral de YouTube."
+    },
+    {
+      "key": "servidor",
+      "label": "Servidor propio (opcional)",
+      "type": "url",
+      "hint": "URL de tu Invidious, ej: http://192.168.1.50:3000. Se usa primero."
+    },
+    {
+      "key": "estado",
+      "label": "Estado",
+      "type": "status"
+    }
   ],
   "color": "#FF0033",
-  "icon": "icon.png"
+  "icon": "icon.png",
+  "signature": {
+    "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
+    "value": "f2e2622714fc06e3113590f2298252d7ff8eb8f012db0e4be3fb0db04f1bf5d30b065c6685b84d7881a399a3573baf361a6458b0c7049afe4cd20236ae30c503"
+  }
 }
